@@ -1,0 +1,14 @@
+# Configuración local del usuario (puede contener API keys y coordenadas personales)
+config.json
+
+# Binarios temporales o de pruebas
+*.old.*.exe
+*.staging.exe
+*_test.exe
+*.pdb
+*.log
+
+# Carpeta temporal / IDE
+.vs/
+bin/
+obj/
