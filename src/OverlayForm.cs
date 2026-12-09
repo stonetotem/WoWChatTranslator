@@ -145,6 +145,12 @@ namespace WowChatTranslator
         private void InitializeUi()
         {
             Text = "WoW Chat Translator";
+            try
+            {
+                Icon appIcon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+                if (appIcon != null) Icon = appIcon;
+            }
+            catch { }
             FormBorderStyle = FormBorderStyle.None;
             StartPosition = FormStartPosition.Manual;
             Location = new Point(_config.OverlayX, _config.OverlayY);

@@ -65,6 +65,12 @@ namespace WowChatTranslator
             _selectedColorHex = _config.CustomMessageColorHex ?? "";
 
             Text = "Configuración — WoW Chat Translator";
+            try
+            {
+                Icon appIcon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+                if (appIcon != null) Icon = appIcon;
+            }
+            catch { }
             Size = new Size(496, 560);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;

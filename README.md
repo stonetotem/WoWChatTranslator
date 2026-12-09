@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon.png" width="128" height="128" alt="WoW Chat Translator" />
+</p>
+
 # WoW Chat Translator
 
 Traductor de chat en tiempo real para **World of Warcraft**, ultraligero y 100% nativo para Windows 10/11, diseñado respetando las políticas de Blizzard.

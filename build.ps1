@@ -8,6 +8,7 @@ $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $srcDir = Join-Path $root "src"
 $outExe = Join-Path $root "WoWChatTranslator.exe"
 $stagingExe = Join-Path $root "WoWChatTranslator.staging.exe"
+$iconFile = Join-Path $root "assets\app.ico"
 
 $csc = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 if (-not (Test-Path $csc)) {
@@ -47,6 +48,10 @@ $commonArgs = @(
     "/r:$winMeta\Windows.Media.winmd",
     "/r:$winMeta\Windows.Storage.winmd"
 )
+
+if (Test-Path $iconFile) {
+    $commonArgs += "/win32icon:$iconFile"
+}
 
 # Limpiar binarios viejos de actualizaciones previas si ya se cerraron
 Get-ChildItem $root -Filter "WoWChatTranslator.old*.exe" -ErrorAction SilentlyContinue | ForEach-Object {
